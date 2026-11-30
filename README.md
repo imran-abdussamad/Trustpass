@@ -1,10 +1,10 @@
-# Agent Trust Passport
+# TrustPass — Agent Trust Passport
 
 **A portable reputation score for AI agents that spend money.**
 
 Trust Passport gives every agent a 0-100 score and a tier (New → Proven → Trusted → Elite) built from its history of clean, policy-compliant spends. A service, wallet, or another agent can ask "how much should I trust this agent?" and get a simple, explainable answer before letting it transact.
 
-Built as a [PayBox](https://developer.paybox.sh/) MCP plugin for the MoonPay / PayBox Hackathon (Chapter 1).
+Built as a TypeScript [PayBox](https://developer.paybox.sh/) MCP plugin backed by a Node.js passport service for the MoonPay / PayBox Hackathon (Chapter 1).
 
 > **Evidence levels:** a spend recorded with a `tx_hash` is verified against Base (USDC payment, amount read from the chain). A spend recorded with only `amount_usd` is **self-reported and not independently verified**. Every passport carries an `evidence` field (`self_reported`, `onchain_verified` or `mixed`) and every tool response says which applies.
 
@@ -215,11 +215,10 @@ docker run -p 8787:8787 -e PASSPORT_WRITE_TOKEN=change-me -v passport-data:/data
 - More chains and tokens for on-chain verification
 - Violation reporting with reasons and appeal flow
 - Per-service policy templates ("require Trusted or better for spends over $X")
-- Signed passports that other services can verify offline
 
-## Live demo
+## Deployment health check
 
-Backend health check: https://trustpass-6ep1.onrender.com/health
+The deployed backend exposes a health endpoint at https://trustpass-6ep1.onrender.com/health. This endpoint confirms service health; it is not an interactive demo.
 
 ## License
 
